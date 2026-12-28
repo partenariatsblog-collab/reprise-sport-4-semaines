@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reprendre le sport en 4 semaines : le plan progressif à cocher</title>
+<meta name="description" content="Après une longue pause, reprendre le sport sans se blesser : un plan de quatre semaines, trois séances par semaine, à cocher au fil des jours.">
+<link rel="canonical" href="https://partenariatsblog-collab.github.io/reprise-sport-4-semaines/">
+<style>
+body{margin:0;background:#fdfaf3;color:#1e2a3a;font:17px/1.65 Charter,"Bitstream Charter","Sitka Text",Cambria,serif}
+.wrap{max-width:900px;margin:0 auto;padding:46px 22px 70px}
+h1{font-size:2.5rem;line-height:1.1;margin:0;font-weight:700}
+.lead{font-size:1.15rem;color:#4a5668;max-width:660px}
+.semaines{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0}
+.sem{background:#fff;border:1px solid #e6dfcf;border-radius:4px;padding:14px}
+.sem h2{font:700 .8rem system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#c0392b;margin:0 0 4px}
+.sem p{font-size:.85rem;color:#4a5668;margin:0 0 10px}
+.sem label{display:flex;gap:8px;font-size:.9rem;padding:6px 0;border-top:1px dashed #e6dfcf;cursor:pointer}
+.sem input{accent-color:#c0392b}
+.prog{font:600 .95rem system-ui,sans-serif;color:#c0392b}
+h3{font-size:1.35rem;margin-top:38px}
+@media(max-width:760px){.semaines{grid-template-columns:1fr 1fr}}
+footer{text-align:center;font:.8rem system-ui,sans-serif;color:#8a8f99;padding:18px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Reprendre le sport en quatre semaines</h1>
+<p class="lead">Trois mois sans bouger, une blessure, un hiver trop long : la reprise se joue sur la patience. Ce plan augmente le volume petit à petit, trois séances par semaine. Coche au fur et à mesure, ta progression reste enregistrée dans ton navigateur.</p>
+<p class="prog" id="prog"></p>
+<div class="semaines" id="sem"></div>
+<h3>La règle des dix pour cent</h3>
+<p>Un repère souvent utilisé par les entraîneurs consiste à ne pas augmenter le volume hebdomadaire de plus d'une dizaine de pour cent d'une semaine à l'autre. Ce n'est pas une loi physiologique, mais c'est un bon garde-fou : les muscles s'adaptent vite, les tendons et les articulations beaucoup plus lentement, et c'est souvent là que se nichent les blessures de reprise.</p>
+<h3>Écouter les signaux</h3>
+<p>Des courbatures le lendemain sont normales. Une douleur localisée, qui s'aggrave pendant l'effort ou persiste plusieurs jours, ne l'est pas : on lève le pied et on consulte si besoin. Après une longue pause ou passé quarante ans, un avis médical avant de reprendre une activité intense reste une sage précaution.</p>
+<h3>Après ces quatre semaines</h3>
+<p>Une fois la base reconstruite, on peut introduire progressivement des séances plus intenses et varier les activités. Pour choisir la suite selon ton sport et ton niveau, les guides et programmes de <a href="https://sports-cabin.fr/">Sports Cabin, le blog sport</a> prennent le relais.</p>
+</div>
+<footer>Plan indicatif pour un adulte en bonne santé, à adapter selon ton état de forme.</footer>
+<script>
+const S=[['Semaine 1','Réveiller le corps',['20 min de marche rapide','15 min de vélo ou rameur facile + 10 min de mobilité','20 min de marche avec 4 accélérations de 30 s']],
+['Semaine 2','Installer le rythme',['25 min en alternant 2 min de footing et 2 min de marche','20 min de renforcement au poids du corps','30 min de marche rapide ou de vélo']],
+['Semaine 3','Allonger',['30 min : 4 min de footing, 1 min de marche','25 min de renforcement + gainage','35 min d\'endurance facile au choix']],
+['Semaine 4','Consolider',['30 min de footing continu, très facile','30 min de renforcement complet','40 min d\'endurance facile + étirements doux']]];
+const K='reprise4s',st=JSON.parse(localStorage.getItem(K)||'{}');
+document.getElementById('sem').innerHTML=S.map((s,i)=>'<div class="sem"><h2>'+s[0]+'</h2><p>'+s[1]+'</p>'+s[2].map((x,j)=>'<label><input type="checkbox" data-k="'+i+'-'+j+'"'+(st[i+'-'+j]?' checked':'')+'>'+x+'</label>').join('')+'</div>').join('');
+function p(){const n=Object.values(st).filter(Boolean).length;document.getElementById('prog').textContent=n+' séance'+(n>1?'s':'')+' faite'+(n>1?'s':'')+' sur 12';}
+document.querySelectorAll('[data-k]').forEach(c=>c.onchange=()=>{st[c.dataset.k]=c.checked;localStorage.setItem(K,JSON.stringify(st));p();});p();
+</script>
+</body></html>
